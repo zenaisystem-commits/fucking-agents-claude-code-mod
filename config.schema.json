@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://claude-free.local/schemas/config.schema.json",
+  "title": "Claude Free Configuration Schema (V8.0)",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "OPENROUTER_API_KEY": { "type": "string", "pattern": "^(sk-or-[A-Za-z0-9_-]+)?$" },
+    "GEMINI_API_KEY": { "type": "string" },
+    "GROQ_API_KEY": { "type": "string", "pattern": "^(gsk_[A-Za-z0-9_-]+)?$" },
+    "XAI_API_KEY": { "type": "string" },
+    "gemini_free_project_confirmed": { "type": "boolean", "default": false },
+    "groq_free_tier_confirmed": { "type": "boolean", "default": false },
+    "grok_credit_opt_in": { "type": "boolean", "default": false },
+    "ollama_enabled": { "type": "boolean", "default": false },
+    "routing_strategy": {
+      "type": "string",
+      "enum": ["balanced", "speed", "quality", "local-first", "free-only"],
+      "default": "balanced"
+    },
+    "context_window": {
+      "type": "integer",
+      "minimum": 16384,
+      "maximum": 262144,
+      "default": 32768
+    },
+    "compact_historical_reads": { "type": "boolean", "default": false },
+    "compact_stale_reads": { "type": "boolean", "default": false },
+    "compact_tool_duplicates": { "type": "boolean", "default": false },
+    "trim_old_bash": { "type": "boolean", "default": false },
+    "agent_memory_mcp": { "type": "boolean", "default": false },
+    "agent_mcp": { "type": "boolean", "default": false },
+    "autonomy_level": { "type": "string", "enum": ["guarded", "assisted", "autonomous"], "default": "guarded" },
+    "second_opinion": { "type": "boolean", "default": false },
+    "review_allow_grok": { "type": "boolean", "default": false },
+    "routing": {
+      "type": "object",
+      "properties": {
+        "openrouter": { "$ref": "#/$defs/providerLimits" },
+        "gemini": { "$ref": "#/$defs/providerLimits" },
+        "groq": { "$ref": "#/$defs/providerLimits" },
+        "grok": { "$ref": "#/$defs/providerLimits" },
+        "ollama": {
+          "allOf": [
+            { "$ref": "#/$defs/providerLimits" },
+            {
+              "type": "object",
+              "properties": {
+                "base_url": {
+                  "type": "string",
+                  "description": "Must be a local loopback URL (127.0.0.1, localhost, or ::1)."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "providerLimits": {
+      "type": "object",
+      "properties": {
+        "model": { "type": "string" },
+        "rpm": { "type": "integer", "minimum": 1, "maximum": 100000 },
+        "rpd": { "type": "integer", "minimum": 1, "maximum": 100000 },
+        "tpm": { "type": "integer", "minimum": 0, "maximum": 10000000 }
+      }
+    }
+  }
+}
