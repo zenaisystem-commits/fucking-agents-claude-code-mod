@@ -5,17 +5,48 @@ from claude_free.agent import pack, skills
 
 
 class SkillFoundationTests(unittest.TestCase):
+    foundation_names = {
+        'autonomous-skill-evolution', 'autonomous-project-intelligence',
+        'persistent-project-knowledge', 'adaptive-agent-orchestration',
+        'autonomous-decision-engine', 'independent-quality-assurance',
+        'architecture-governance', 'resource-context-intelligence',
+        'autonomous-research-engine', 'autonomous-experimentation',
+        'adversarial-self-review', 'predictive-impact-analysis',
+    }
+
+    def test_upgrade_preserves_existing_skills_and_installs_new_ones(self):
+        old_names = {
+            'autonomous-skill-evolution', 'autonomous-project-intelligence',
+            'persistent-project-knowledge', 'adaptive-agent-orchestration',
+            'autonomous-decision-engine', 'independent-quality-assurance',
+            'resource-context-intelligence',
+        }
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / 'skills'
+            for name in old_names:
+                existing = root / name / 'SKILL.md'
+                existing.parent.mkdir(parents=True)
+                existing.write_text('custom ' + name, encoding='utf-8')
+            result = skills.install_skills(d)
+            self.assertEqual(set(result['skills_skipped']), old_names)
+            self.assertEqual(set(result['skills_installed']), self.foundation_names - old_names)
+            for name in old_names:
+                self.assertEqual((root / name / 'SKILL.md').read_text(encoding='utf-8'), 'custom ' + name)
+            skills.install_skills(d, force=True)
+            for name in self.foundation_names:
+                self.assertEqual((root / name / 'SKILL.md').read_text(encoding='utf-8'), skills.SKILLS[name])
+
     def test_native_format_and_install(self):
         with tempfile.TemporaryDirectory() as d:
             result = pack.install_pack(d)
-            self.assertEqual(len(result['skills_installed']), 7)
+            self.assertEqual(set(result['skills_installed']), self.foundation_names)
             for name, content in skills.SKILLS.items():
                 self.assertEqual((Path(d) / 'skills' / name / 'SKILL.md').read_text(), content)
                 self.assertTrue(content.startswith('---\nname: ' + name + '\ndescription: >-\n'))
                 self.assertNotIn('\nallowed-tools:', content)
                 self.assertNotIn('\nhooks:', content)
                 self.assertLess(len(content.splitlines()), 500)
-            self.assertEqual(len(pack.install_pack(d)['skills_skipped']), 7)
+            self.assertEqual(set(pack.install_pack(d)['skills_skipped']), self.foundation_names)
 
     def test_preserve_and_explicit_force(self):
         with tempfile.TemporaryDirectory() as d:

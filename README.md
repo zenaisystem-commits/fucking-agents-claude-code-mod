@@ -138,19 +138,37 @@ Die CI-Pipeline unter `.github/workflows/ci.yml` führt `compileall`, die komple
 - **Agent-Pack**: Installiert 4 spezialisierte Subagenten (`explorer`, `architect`, `reviewer`, `verifier`) und 5 Slash-Commands (`/plan`, `/verify`, `/review`, `/checkpoint`, `/mission`) in das isolierte Profil.
 - **Router-Resilienz**: Repariert fehlerhafte Tool-Argument-Typen freier Modelle anhand von `input_schema` und injiziert Anti-Loop-Hinweise direkt in den Modellkontext.
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:7ead259be777dd2f67dc419020f2c392ac3e73235ea24ce5ec2d0fce06760e0c -->
+
 ## V8.1 – Agent Foundation
 
-`claude-free --install-pack` installiert zusätzlich sieben native Skills als `skills/<name>/SKILL.md` im isolierten Profil `~/.local/share/claude-free/agent/`. Der bestehende Agent-Pack installiert sie auch beim Start mit Agent-MCP bzw. `--autonomous` oder einer Mission. Bestehende eigene Skills werden nicht überschrieben; `--force` überschreibt die mitgelieferten Namen ausdrücklich. Keine zusätzlichen Python-Abhängigkeiten.
+`claude-free --install-pack` installiert zwölf native Skills als `skills/<name>/SKILL.md` im isolierten Profil `~/.local/share/claude-free/agent/`. Der Agent-Pack installiert sie auch beim Start mit Agent-MCP, `--autonomous` oder einer Mission. Bestehende Skills bleiben standardmäßig erhalten: Bei einem Upgrade werden neue Skills hinzugefügt, vorhandene Versionen aber nicht aktualisiert. `claude-free --install-pack --force` überschreibt sämtliche mitgelieferten Skill-, Agenten- und Command-Namen; eigene Anpassungen vorher sichern. Keine zusätzlichen Python-Abhängigkeiten.
 
-- `autonomous-skill-evolution`: bedarfsgesteuerte Entwicklung projektlokaler Skills und Werkzeugquellen, mit Validierung und begrenzter Rekursion.
-- `autonomous-project-intelligence`: Projektanalyse und verifizierbarer Plan.
-- `persistent-project-knowledge`: vorhandenes Plan-Board und Memory nutzen.
-- `adaptive-agent-orchestration`: vorhandene Subagenten koordinieren.
-- `autonomous-decision-engine`: Trade-offs, Auswirkungen, Experimente.
-- `independent-quality-assurance`: Review und echte Checks.
-- `resource-context-intelligence`: Kontext- und Ressourcenbudget.
+- `autonomous-skill-evolution`: entwickelt bei belegtem Bedarf projektlokale Fähigkeiten.
+- `autonomous-project-intelligence`: versteht das Projekt und führt die gemeinsame Entwicklungsstrategie und den Plan.
+- `persistent-project-knowledge`: sichert Fortschritt, Entscheidungen und überprüfte Erkenntnisse.
+- `adaptive-agent-orchestration`: koordiniert verfügbare und autorisierte Agenten mit klarer Zuständigkeit.
+- `autonomous-decision-engine`: vergleicht Ansätze und entscheidet anhand der verfügbaren Befunde.
+- `independent-quality-assurance`: prüft Ergebnisse und tatsächliche Tests.
+- `architecture-governance`: prüft Architekturgrenzen und bestehende Verträge.
+- `resource-context-intelligence`: begrenzt Kontextverbrauch und wiederholte Arbeit.
+- `autonomous-research-engine`: recherchiert gezielt und dokumentiert Quellen und Unsicherheit.
+- `autonomous-experimentation`: prüft Hypothesen in begrenzten, isolierten Experimenten.
+- `adversarial-self-review`: sucht gezielt Gegenbeispiele und Schwachstellen.
+- `predictive-impact-analysis`: verfolgt Auswirkungen auf Aufrufer, Daten und Schnittstellen.
+
+### Zusammenspiel und Speicher
+
+Die Projektintelligenz hält einen Plan für das Nutzerziel; Orchestrierung koordiniert dessen Ausführung. Impact-Analyse und Architekturprüfung liefern Randbedingungen, Recherche und Experimente liefern Evidenz. Die Entscheidungsinstanz wählt einen Ansatz; Review und Qualitätssicherung prüfen ihn. Übergaben enthalten relevante Pfade, Befunde, Quellen oder Prüfergebnisse sowie offene Unsicherheit. Neue Erkenntnisse fließen in denselben Plan und, falls dauerhaft nützlich, in bestehende Projektdokumentation oder den vorhandenen Speicher zurück. Die Skills schaffen weder Berechtigungen noch neue Werkzeuge.
+
+Das Plan-Board liegt unter `~/.local/share/claude-free/tasks/` und ist über den aufgelösten Projektpfad zugeordnet; es liegt nicht im Projektverzeichnis. Seine Notizen sind begrenzt und ältere können entfallen. Die optionale Memory-Datenbank `~/.local/share/claude-free/lessons.db` ist profilweit geteilt; Projektfilter sind optional und keine Isolationsgrenze. Projektübergreifende Erkenntnisse müssen vor Übernahme im aktuellen Kontext geprüft werden. Für dauerhafte Architekturentscheidungen vorhandene Projektdokumentation nutzen. Fehlen MCP, persistenter Speicher, Schreibrechte, Recherchezugang oder Subagenten, sind die jeweiligen Fähigkeiten entsprechend eingeschränkt.
 
 Start: `claude-free --autonomous`, dann `/skills` bzw. `/autonomous-skill-evolution`. Der Wrapper behält `--setting-sources user` bei; neue Projekt-Skills werden daher nicht als automatisch nativ geladen vorausgesetzt. Ein vom Agenten erstellter oder vom Nutzer autorisierter und geprüfter Skill kann im Projekt explizit gelesen und angewendet werden. Die Installation in das globale isolierte Profil und die Aktivierung ausführbarer Plugins sind keine selbst vergebenen Agentenrechte. Plugin-Quellen dürfen im autorisierten Projekt entwickelt und getestet werden; tatsächliche Installation/Aktivierung erfolgt über unterstützte Mechanismen und erforderliche Freigaben. Die Schutzmechanismen bleiben unverändert.
 
 Dokumentation: https://code.claude.com/docs/en/skills und https://code.claude.com/docs/en/plugins. Native Discovery und tatsächliches Modellverhalten müssen im installierten Claude Code live geprüft werden; Offline-Tests allein belegen das nicht.
+
+
+<!-- /coderabbit-ai-generated:v1 -->
 # fucking-agents-claude-code-mod
