@@ -1,0 +1,11 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "develop super claude-code agents",
+            "type": "shell",
+            "command": "entwickel den agenten weiter",
+            "inAgents": true
+        }
+    ]
+}

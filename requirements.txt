@@ -1,0 +1,5 @@
+# Claude Free intentionally has ZERO external Python runtime dependencies.
+# Everything runs strictly on the Python 3.8+ standard library.
+#
+# Optional external OS-level hardware utilities (install via brew / apt, not pip):
+#   adb, fastboot, libimobiledevice (ideviceinfo), flashrom, esptool, avrdude, openocd, binwalk
