@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claude-free"
+version = "8.1.0"
+description = "Zero-dependency multi-provider loopback gateway, episodic memory, and fail-closed legacy hardware operator for Claude Code."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.8"
+dependencies = []
+keywords = ["claude-code", "llm-router", "mcp", "hardware", "embedded", "diagnostics"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.12",
+]
+
+[project.scripts]
+claude-free = "claude_free.cli.launcher:cli_entry"
+claude-free-mcp = "claude_free.mcp.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["claude_free*"]
